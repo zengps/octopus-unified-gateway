@@ -1,13 +1,13 @@
-# Changelog
+# 更新日志
 
-All notable changes to this project's fork are documented here.
-This fork tracks upstream `bestruirui/octopus` and carries fork-specific v0.13.9.x features.
+此处记录本分支（fork）的所有重要变更。
+本分支跟踪上游 `bestruirui/octopus`，并包含分支专属的 v0.13.9.x 特性。
 
-## [Unreleased] — unified-gateway (local branch on v0.13.13)
+## [未发布] — unified-gateway（基于 v0.13.13 的本地分支）
 
 **把 omp 选号前桥、Claude 出口桥、Codex 出口桥合进网关本身** — 账号、伪装、出口与 omp 兼容都在网关里配置和查看, 不再依赖外部桥进程。
 
-### Added
+### 新增
 - 账号绑定的上游传输: 渠道可选 不伪装 / Claude Code / Codex CLI, 隔离档 standard / strict(界面称 不防关联 / 防关联); strict 渠道每把 key 绑定有自己出口代理的账号, 不回退直连。伪装强度与防关联分开选: 只校验客户端形状的站用标准档加伪装, 只有按出口关联账号的站(如 Any)才用 strict。伪装 profile 取自真实抓包, 身份种子与状态放在安装目录 `data/egress/`。
 - OMP 客户端兼容: API key 的 `client_profile: "omp"` 开启工具名、填充工具、metadata 身份、beta 合并与可选历史过滤, 与上游伪装分开。
 - OMP 可移植历史改为按渠道开关：仅 `client_profile=omp` 且实际目标渠道开启时过滤服务器历史；明文思考与工具历史保留，密文压缩/服务器引用无法安全展开时结构化拒绝，不静默丢弃。旧全局设置升级时迁移到已有渠道并删除。
@@ -30,7 +30,7 @@ This fork tracks upstream `bestruirui/octopus` and carries fork-specific v0.13.9
 - 分组 `hold_on_total_failure` 默认开启(含旧配置缺键): 首个有效输出前全部成员失败或不可选时保留同一个请求, 按 5–60 秒带抖动退避重开每轮发送预算, 继续遵守成员冷却; 每个等待/重试轮次进入请求日志。客户端取消立即结束并释放在途。分组编辑器可显式关闭。
 - 迁移辅助: 从另一套网关的配置库增量迁移渠道到本网关。源库只读, 只经管理 API 写; 默认 dry-run, 显式确认才写入; 新渠道一律停用、不进分组、不加监控; 非静态凭据不迁移(记为锁档); 自带离线自检夹具。
 
-### Changed
+### 变更
 - 面板内「在线更新」在本分支上拒绝执行并显示原因: 发布版不含这些功能, 换二进制会静默丢失它们而数据库照旧。升级改为把新版本 tag 合并进 `unified-gateway` 分支后重新构建部署; 最新版本检查保留, 仍能看到上游有新版。
 
 - 共用出口体检只在同一站点的防关联账号之间报警(不同站点、标准档账号共用出口不报); 未测或过期的出口观测不再常驻警告, 只有测量失败才报。
@@ -84,7 +84,7 @@ This fork tracks upstream `bestruirui/octopus` and carries fork-specific v0.13.9
 - 出口页页签: 选中底是一块随选中项滑动的实心块, 切到的面板淡入并上浮一点; 系统要求减少动效时不做。
 - Codex 伪装模板加载器: `turn_metadata_order` 的 `thread_source`、`turn_trigger` 改为可选槽(exec/TUI 抓包有, 桌面 app-server 回合没有); 模板只保留自己抓到的槽, 不补假值。
 
-### Fixed
+### 修复
 - 模型监控: 删掉某任务的最后一条凭据后, 列表接口把该任务的 `targets` 返回成 `null`(空目标复制成了 nil 切片), 前端取 `targets[0]` 抛错, 整个面板白屏; 列表现在总是返回数组, 前端也按可空读取。回归测试 `TestScheduledProbeTargetsSerializesEmptyTargetsAsArray`。
 - 伪装传输: `wire.New` 把抓包登记的整条 TLS 记录当裸握手读, 记录头被读成握手长度, 报 `ClientHello handshake length mismatch`, 渠道建不出传输; JA3 与面板指纹却会先剥五字节记录头, 所以面板照常显示 JA3。现在 `New` 与 JA3 一样先剥头, 两种形状都收。
 - 出口页页签从来不显示选中态: 每个页签外面包着 Tooltip(asChild), Tooltip 把自己的 `data-state="closed"` 盖到页签上, 页签的 active 状态与选中样式全部失效; 悬停说明改挂在外层 span 上。
@@ -99,26 +99,26 @@ This fork tracks upstream `bestruirui/octopus` and carries fork-specific v0.13.9
 - 同协议流已提交后发生断流或超时时补客户端协议错误事件, 不伪造 `message_stop`、`[DONE]`、签名或工具结果; 上游已有错误终态时不重复补错误事件。
 - Responses `error` / `response.failed` 与 Anthropic `error` 保留约 2 KB、UTF-8 安全截断的站方事件 JSON, 一并进入成员错误、重试历史与日志响应体; 跨协议转换不再丢失原始站方消息。
 
-### Notes
+### 说明
 - 本仓库仅包含脱敏后的源码与通用测试夹具; 账号凭据、身份状态、运行数据库、日志和本机部署备份不属于公开源码。
 
 ## [v0.13.9.8] — 2026-10-03
 
 **修复内置更新下不动包** — 两处都是代码问题, 与网络通不通无关; 另修回模型监控行内的测活时间。
 
-### Fixed
+### 修复
 - **2d221c7** 下载被 45 秒硬超时截断 — 空闲计时器原来是在开始处起的一次性定时器, 整个拷贝过程从不重置, 于是 `downloadIdleTimeout`(45s) 实际成了整包下载的硬上限: 二十余兆的归档在 45 秒内传不完(吞吐低于约 500 KB/s)就必然失败。国内直连实测约 32 KB/s、需要约 690 秒, 是上限的 15 倍。现在每读到数据就重置计时器, 并补了两个回归测试(持续慢速可下完、计时器到期与读完同刻不误报)。
 - **2d221c7** 下载地址只有一档 — `github.com` 被整段黑洞时, 唯一候选必然失败(元数据走 `api.github.com` 能拿到版本号, 所以界面上"看得到新版本、点更新就失败")。现在按"最可能成功"排序: 传统地址在前(保留配了代理的机器原有的快速路径), `api.github.com` 的资产地址作为兜底 —— 它落在另一个域名上, 往往仍能直连。资产地址必须带 `Accept: application/octet-stream`, 否则拿到的是资产元数据 JSON, 落盘后解压报 "zip: not a valid zip file"。
 - **925fb94** 模型监控行内恢复显示结论时间(多久以前) — 只剩两颗灯的颜色, 分不出「刚才测的」和「昨天测的」: 颜色一样, 但可信度完全不同(结论不设有效期, 只被下一次测活覆盖)。正文只加相对时间, 不加速耗时(6792ms 属于详情, 仍在悬停提示里)。
 
-### Notes
+### 说明
 - 这次更新对**已经在跑旧版本**的机器是自举的: 旧二进制里仍是 45 秒硬上限, 所以在线更新可能仍然失败一次, 需要手动换一次二进制(或配 `proxy_url` 后重试); 换成 v0.13.9.8 之后, 之后的在线更新才会走修好的路径。
 
 ## [v0.13.9.7] — 2026-10-02
 
 **糖果(智商)测试接入模型监控** — 用一道固定的糖果题测模型"有没有变笨", 与心跳测活共用同一套结论灯。
 
-### Added
+### 新增
 - **07a6dde** 监控任务内置智商题 — 定时任务在轮转测活时发出糖果题, 判分只看回答里的数字; 结论分 正常 / 降智 两态, 请求失败单独一态(不混进"降智")。
 - **9f3b737** 监控卡片加糖果测试按钮 — 卡片上可手动对某条凭据/模型发题, 结论只显示 正常/降智。
 - **03e554c** 行内结论灯 — 模型监控页与分组页的每一行都换成「心跳 + 糖果」两颗灯, 去掉原来的闪电图标; 只用颜色表示通过/未通过, 详情鼠标悬停才显示。
@@ -126,22 +126,22 @@ This fork tracks upstream `bestruirui/octopus` and carries fork-specific v0.13.9
 - **3abb2f8** 糖果题的题面与标准答案可在设置弹窗里改(默认内置糖果题, 答案 `21`); 判分改为"回答里出现答案即算通过"(整数按数值比较, 文本按大小写不敏感包含), 题干再啰嗦也能判对。
 - **cc1b811** 每条监控任务一个糖果开关 — 开着时每一拍直接发糖果题(糖果题本身就包含心跳, 故不再额外发), 关掉只发 `hi` 心跳。
 
-### Fixed
+### 修复
 - **300044a** 糖果判分兼容话多的回答 — 原来只认简短回答, 长回答会被误判降智; 现在按"整段回答取末尾数字 / 自报标记 / 末行数字"三层抽取, 并认全 OpenAI Chat、Anthropic Messages、OpenAI Responses 三种信封(推理与 thinking 文本不参与判分)。
 - **710166b** 糖果题题面改成"只要答案、不要思考", 判分只认简短回答。
 - **c62a792** 编辑监控任务时不再改动监控范围 — 原样打开、原样保存曾把该目标在测的凭据收窄成一条, 凭据候选还没到时会写进排除项、甚至清空整条目标。
 - **92aa193** 日志页「总耗时」恢复端到端口径, 不再只显示响应阶段。
 
-### Notes
+### 说明
 - 糖果测试默认开启(新建与存量任务都是), 每一拍都是一道完整题目: 实测一次约 10s, 上游流量约为原来(每 6 拍一道)的 6 倍。不想付这个代价就在任务卡片上把糖果关掉, 那颗灯会回到快的心跳。
 - 判分语义: 整数答案按数值相等比较(`210` 不会撞上 `21`, `021` 算命中), 文本答案按大小写不敏感包含; 答案只从"可见正文"里读, 合法 JSON 但读不出回答时不会拿 `usage` 里的 token 数当答案。
 
 ## [v0.13.9.6] — 2026-10-01
 
-**合并上游更新** (upstream `v0.13.7` ~ `v0.13.9`)。
+**合并上游更新**（上游 `v0.13.7` ~ `v0.13.9`）。
 
-### Merged
-- **e088b8b** Merge remote-tracking branch `upstream/master` (12 upstream commits since `33942bf`):
+### 合并
+- **e088b8b** 合并远程跟踪分支 `upstream/master`（自 `33942bf` 起的 12 个上游提交）：
   - `0538c3e` 分组编辑新增置顶置底 — 在分组编辑器的成员列表里新增 ↑/↓ 按钮对成员排序。
   - `8e93fa6` 日志展示使用的渠道的 key — 在日志列表与详情里显示 `channel · key` 复合标签。
   - `ecb4923` 增加思考等级 — 在日志里显示 `reasoning_effort`（high/medium/low）徽标。
@@ -151,9 +151,9 @@ This fork tracks upstream `bestruirui/octopus` and carries fork-specific v0.13.9
   - `276ec89` 创建渠道错误时弹窗提醒 — 弹窗显示保存失败的 toast。
   - 版本提交 (`0e1c3fc` v0.13.7, `758b582`, `9357a32` v0.13.8, `9f91bad`, `a94a740` v0.13.9)。
 
-### Fixed
+### 修复
 - **ffe93d3** 监控页「多久以前」不再冻结 — React Compiler 会缓存住 `describeProbedAt` 里的 `Date.now()` 读数，导致"刚刚"永远不更新。修复为页面级 `useProbeClock()` 每 10s 把 `now` 放进 React state，传给 `describeProbedAt(probed_at, now, t)`。
 - **ffe93d3** 分组页延迟定时兜底 — `useGroupList` 新增 `refetchInterval`（30s），作为事件流（SSE）之外的兜底轮询。
 
-### Notes
+### 说明
 - 删除 fork 旧机制: `RetryErrors` 后端机制 + `state_reasoning_test.go` / `state_retry_test.go` / `log.test.ts` 测试文件。

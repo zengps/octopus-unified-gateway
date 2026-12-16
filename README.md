@@ -4,35 +4,33 @@
 
 ### Octopus
 
-**A Simple, Beautiful, and Elegant LLM API Aggregation Service for Individuals**
-
- English | [简体中文](README_zh.md)
+**为个人打造的简单、美观、优雅的 LLM API 聚合服务**
 
 </div>
 
 
-## ✨ Features
+## ✨ 特性
 
-- 🔀 **Multi-Channel Aggregation** - Connect multiple LLM provider channels with unified management
-- 🔄 **Protocol Conversion** - Seamless conversion between OpenAI Chat / OpenAI Responses / Anthropic API formats
-- 💰 **Price Sync** - Automatic model pricing updates
-- 🔃 **Model Sync** - Automatic synchronization of available model lists with channels
-- 🛡️ **Automatic Failover** - Automatically switches to an available channel when an upstream channel fails
-- 🔍 **Real-Time End-to-End Request Visualization** - Watch the complete request path in the frontend from the moment the client sends it
-- 🚧 **Upstream Error Shielding** - Intercept all upstream errors to keep agent tasks running without interruption
-- 📊 **Analytics** - Comprehensive request statistics, token consumption, and cost tracking
-- 🎨 **Elegant UI** - Clean and beautiful web management panel
-- 📦 **Lightweight Single-Binary Deployment** - Run as a single binary with no external runtime dependencies
-- 🗄️ **Multi-Database Support** - Support for SQLite, MySQL, PostgreSQL
+- 🔀 **多渠道聚合** - 支持接入多个 LLM 供应商渠道，统一管理
+- 🔄 **协议互转** - 支持 OpenAI Chat / OpenAI Responses / Anthropic 三种 API 格式互相转换
+- 💰 **价格同步** - 自动更新模型价格
+- 🔃 **模型同步** - 自动与渠道同步可用模型列表，省心省力
+- 🛡️ **自动故障转移** - 上游渠道发生故障时自动切换到可用渠道
+- 🔍 **请求全链路实时可视化** - 客户端发起请求后，即可在前端实时查看完整请求链路
+- 🚧 **上游错误拦截** - 拦截所有上游错误，避免中断 Agent 任务
+- 📊 **数据统计** - 全面的请求统计、Token 消耗、费用追踪
+- 🎨 **优雅界面** - 简洁美观的 Web 管理面板
+- 📦 **轻量单文件部署** - 单个二进制文件即可运行，无需额外运行时依赖
+- 🗄️ **多数据库支持** - 支持 SQLite、MySQL、PostgreSQL
 
 
-## Quick Start
+## 快速开始
 
-This is a work-in-progress derivative of [Octopus](https://github.com/bestruirui/octopus), based on [xiaocqaq/octopus](https://github.com/xiaocqaq/octopus). It retains the [GNU AGPL v3 license](LICENSE). Build this repository from source; the upstream Docker image and releases do not contain these changes.
+这是 [Octopus](https://github.com/bestruirui/octopus) 的开发中二开版本，基于 [xiaocqaq/octopus](https://github.com/xiaocqaq/octopus)，保留 [GNU AGPL v3 许可证](LICENSE)。请从本仓库构建；上游 Docker 镜像与 Releases 不包含本仓库的修改。
 
-### Build from source
+### 从源码构建
 
-Use Go **1.26.10** (see `go.mod`), Node.js **24.22.3**, and pnpm **11.10.0**. From the root of a clone of this repository:
+使用 Go **1.26.10**（见 `go.mod`）、Node.js **24.22.3** 和 pnpm **11.10.0**。克隆本仓库后，在源码根目录执行：
 
 ```sh
 pnpm --dir web install --frozen-lockfile
@@ -40,35 +38,35 @@ pnpm --dir web run build
 go build -trimpath -tags=jsoniter .
 ```
 
-The frontend must be built before Go embeds `static/out`. The default SQLite database is created separately in `data/`. Do not copy databases, request captures or keys from a running installation.
+先构建前端，Go 才能嵌入 `static/out`。默认 SQLite 数据库在 `data/` 下单独生成，不要复制运行实例的数据库、请求样本或密钥。
 
-### Run locally
+### 本地运行
 
-On Linux/macOS: `OCTOPUS_SERVER_HOST=127.0.0.1 ./octopus start`.
+Linux/macOS：`OCTOPUS_SERVER_HOST=127.0.0.1 ./octopus start`。
 
-On Windows PowerShell:
+Windows PowerShell：
 
 ```powershell
 $env:OCTOPUS_SERVER_HOST = '127.0.0.1'
 .\octopus.exe start
 ```
 
-Open `http://127.0.0.1:8080`. For frontend development, use `pnpm --dir web run dev` alongside a local backend. The Windows-specific helper, if your configuration needs it, is built separately with `tools\codex-xport\build.cmd`.
+打开 `http://127.0.0.1:8080`。开发前端时可另开终端执行 `pnpm --dir web run dev`，连接本地后端。如配置需要 Windows 专用辅助程序，用 `tools\codex-xport\build.cmd` 单独构建。
 
-### Default credentials
+### 默认账户
 
-After first launch, visit http://localhost:8080 and log in to the management panel with:
+首次启动后，访问 http://localhost:8080 使用以下默认账户登录管理面板：
 
-- **Username**: `admin`
-- **Password**: `admin`
+- **用户名**：`admin`
+- **密码**：`admin`
 
-> ⚠️ **Security Notice**: Please change the default password immediately after first login.
+> ⚠️ **安全提示**：请在首次登录后立即修改默认密码。
 
-### 📝 Configuration File
+### 📝 配置文件
 
-The configuration file is located at `data/config.json` by default and is automatically generated on first startup.
+配置文件默认位于 `data/config.json`，首次启动时自动生成。
 
-**Local Configuration Example:**
+**本地配置示例：**
 
 ```json
 {
@@ -86,27 +84,27 @@ The configuration file is located at `data/config.json` by default and is automa
 }
 ```
 
-**Configuration Options:**
+**配置项说明：**
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `server.host` | Listen address | `0.0.0.0` |
-| `server.port` | Server port | `8080` |
-| `database.type` | Database type | `sqlite` |
-| `database.path` | Database connection string | `data/data.db` |
-| `log.level` | Log level | `info` |
+| 配置项 | 说明 | 默认值 |
+|--------|------|--------|
+| `server.host` | 监听地址 | `0.0.0.0` |
+| `server.port` | 服务端口 | `8080` |
+| `database.type` | 数据库类型 | `sqlite` |
+| `database.path` | 数据库连接地址 | `data/data.db` |
+| `log.level` | 日志级别 | `info` |
 
-**Database Configuration:**
+**数据库配置：**
 
-Three database types are supported:
+支持三种数据库：
 
-| Type | `database.type` | `database.path` Format |
-|------|-----------------|-----------------------|
+| 类型 | `database.type` | `database.path` 格式 |
+|------|-----------------|---------------------|
 | SQLite | `sqlite` | `data/data.db` |
 | MySQL | `mysql` | `user:password@tcp(host:port)/dbname` |
 | PostgreSQL | `postgres` | `postgresql://user:password@host:port/dbname?sslmode=disable` |
 
-**MySQL Configuration Example:**
+**MySQL 配置示例：**
 
 ```json
 {
@@ -117,7 +115,7 @@ Three database types are supported:
 }
 ```
 
-**PostgreSQL Configuration Example:**
+**PostgreSQL 配置示例：**
 
 ```json
 {
@@ -128,162 +126,162 @@ Three database types are supported:
 }
 ```
 
-> 💡 **Tip**: MySQL and PostgreSQL require manual database creation. The application will automatically create the table structure.
+> 💡 **提示**：MySQL 和 PostgreSQL 需要先手动创建数据库，程序会自动创建表结构。
 
-### 🌐 Environment Variables
+### 🌐 环境变量
 
-All configuration options can be overridden via environment variables using the format `OCTOPUS_` + configuration path (joined with `_`):
+所有配置项均可通过环境变量覆盖，格式为 `OCTOPUS_` + 配置路径（用 `_` 连接）：
 
-| Environment Variable | Configuration Option |
-|---------------------|---------------------|
+| 环境变量 | 对应配置项 |
+|----------|-----------|
 | `OCTOPUS_SERVER_PORT` | `server.port` |
 | `OCTOPUS_SERVER_HOST` | `server.host` |
 | `OCTOPUS_DATABASE_TYPE` | `database.type` |
 | `OCTOPUS_DATABASE_PATH` | `database.path` |
 | `OCTOPUS_LOG_LEVEL` | `log.level` |
-| `OCTOPUS_GITHUB_PAT` | For rate limiting when getting the latest version (optional) |
+| `OCTOPUS_GITHUB_PAT` | 用于获取最新版本时的速率限制（可选） |
 
-## 📸 Screenshots
 
-### 🖥️ Desktop
+## 📸 界面预览
 
-<div align="center">
-<table>
-<tr>
-<td align="center"><b>Dashboard</b></td>
-<td align="center"><b>Channel Management</b></td>
-<td align="center"><b>Group Management</b></td>
-</tr>
-<tr>
-<td><img src="web/public/screenshot/desktop-home.png" alt="Dashboard" width="400"></td>
-<td><img src="web/public/screenshot/desktop-channel.png" alt="Channel" width="400"></td>
-<td><img src="web/public/screenshot/desktop-group.png" alt="Group" width="400"></td>
-</tr>
-<tr>
-<td align="center"><b>Price Management</b></td>
-<td align="center"><b>Logs</b></td>
-<td align="center"><b>Settings</b></td>
-</tr>
-<tr>
-<td><img src="web/public/screenshot/desktop-price.png" alt="Price Management" width="400"></td>
-<td><img src="web/public/screenshot/desktop-setting.png" alt="Settings" width="400"></td>
-</tr>
-</table>
-</div>
-
-### 📱 Mobile
+### 🖥️ 桌面端
 
 <div align="center">
 <table>
 <tr>
-<td align="center"><b>Home</b></td>
-<td align="center"><b>Channel</b></td>
-<td align="center"><b>Group</b></td>
-<td align="center"><b>Price</b></td>
-<td align="center"><b>Logs</b></td>
-<td align="center"><b>Settings</b></td>
+<td align="center"><b>首页</b></td>
+<td align="center"><b>渠道</b></td>
+<td align="center"><b>分组</b></td>
 </tr>
 <tr>
-<td><img src="web/public/screenshot/mobile-home.png" alt="Mobile Home" width="140"></td>
-<td><img src="web/public/screenshot/mobile-channel.png" alt="Mobile Channel" width="140"></td>
-<td><img src="web/public/screenshot/mobile-group.png" alt="Mobile Group" width="140"></td>
-<td><img src="web/public/screenshot/mobile-price.png" alt="Mobile Price" width="140"></td>
-<td><img src="web/public/screenshot/mobile-setting.png" alt="Mobile Settings" width="140"></td>
+<td><img src="web/public/screenshot/desktop-home.png" alt="首页" width="400"></td>
+<td><img src="web/public/screenshot/desktop-channel.png" alt="渠道" width="400"></td>
+<td><img src="web/public/screenshot/desktop-group.png" alt="分组" width="400"></td>
+</tr>
+</table>
+<table>
+<tr>
+<td align="center"><b>价格</b></td>
+<td align="center"><b>设置</b></td>
+</tr>
+<tr>
+<td><img src="web/public/screenshot/desktop-price.png" alt="价格" width="400"></td>
+<td><img src="web/public/screenshot/desktop-setting.png" alt="设置" width="400"></td>
+</tr>
+</table>
+</div>
+
+### 📱 移动端
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><b>首页</b></td>
+<td align="center"><b>渠道</b></td>
+<td align="center"><b>分组</b></td>
+<td align="center"><b>价格</b></td>
+<td align="center"><b>设置</b></td>
+</tr>
+<tr>
+<td><img src="web/public/screenshot/mobile-home.png" alt="移动端首页" width="140"></td>
+<td><img src="web/public/screenshot/mobile-channel.png" alt="移动端渠道" width="140"></td>
+<td><img src="web/public/screenshot/mobile-group.png" alt="移动端分组" width="140"></td>
+<td><img src="web/public/screenshot/mobile-price.png" alt="移动端价格" width="140"></td>
+<td><img src="web/public/screenshot/mobile-setting.png" alt="移动端设置" width="140"></td>
 </tr>
 </table>
 </div>
 
 
-## 📖 Documentation
+## 📖 功能说明
 
-### 📡 Channel Management
+> 📢 **本仓库是 `bestruirui/octopus` 的一个分支（fork）**，在上游基础上新增并维护了以下功能。
 
-Channels are the basic configuration units for connecting to LLM providers.
+### 🕵️ 模型监控 / 定时测活
 
-**Base URL Guide:**
+定时探测保活（scheduled probe）：在后台按节奏自动探测分组里每一个渠道·凭据的可用性与延迟，结论实时回显在**模型监控**页：
 
-The program automatically appends the API version and endpoint path based on the channel type. You only need to provide the service root URL:
+- 支持多目标并更名：一个任务可监控多条渠道/模型，分组名称可自定义
+- 间隔按凭据均摊：探测间隔会自动在凭据之间均匀分配，避免同组探测撞车
+- 行序可拖拽：拖动行改变探测顺序
+- 结论不再过期：上次探测通过/失败的徽标与耗时实时滚动，过期结论在 5 分钟后自动置灰
+- 仅 fork 生效：该模块在上游 master 不存在
 
-| Channel Type | Auto-appended Path | Base URL | Full Request URL Example |
-|--------------|-------------------|----------|--------------------------|
+### 📡 渠道管理
+
+渠道是连接 LLM 供应商的基础配置单元。
+
+**Base URL 说明：**
+
+程序会根据渠道类型自动补全 API 版本和端点路径，您只需填写服务根地址即可：
+
+| 渠道类型 | 自动补全路径 | 填写 URL | 完整请求地址示例 |
+|----------|-------------|----------|-----------------|
 | OpenAI Chat | `/v1/chat/completions` | `https://api.openai.com` | `https://api.openai.com/v1/chat/completions` |
 | OpenAI Responses | `/v1/responses` | `https://api.openai.com` | `https://api.openai.com/v1/responses` |
 | Anthropic | `/v1/messages` | `https://api.anthropic.com` | `https://api.anthropic.com/v1/messages` |
 | Gemini | `/v1beta/models/:model:generateContent` | `https://generativelanguage.googleapis.com` | `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` |
 
-> 💡 **Tip**: The Base URL does not need to include `/v1`, `/v1beta`, or a specific API endpoint path - the program handles them automatically.
+> 💡 **提示**：Base URL 无需包含 `/v1`、`/v1beta` 或具体的 API 端点路径，程序会自动处理。
 
 ---
 
-> 📢 **Note:** This repository is a fork of `bestruirui/octopus`, with the features above and the [Model Monitor](#-model-monitor--scheduled-probe) extending the upstream codebase.
+### 📁 分组管理
 
-### 📁 Group Management
+分组用于将多个渠道聚合为一个统一的对外模型名称。
 
-Groups aggregate multiple channels into a unified external model name.
+**核心概念：**
 
-**Core Concepts:**
+- **分组名称** 即程序对外暴露的模型名称
+- 调用 API 时，将请求中的 `model` 参数设置为分组名称即可
 
-- **Group name** is the model name exposed by the program
-- When calling the API, set the `model` parameter to the group name
-
-> 💡 **Example**: Create a group named `gpt-4o`, add multiple providers' GPT-4o channels to it, then access all channels via a unified `model: gpt-4o`.
+> 💡 **示例**：创建分组名称为 `gpt-4o`，将多个供应商的 GPT-4o 渠道加入该分组，即可通过统一的 `model: gpt-4o` 访问所有渠道。
 >
-> 💡 **Tip**: In the Channel page, click the menu on a channel and choose "Add to Group" to add all of the channel's models to an existing group in one click.
+> 💡 **小技巧**：在渠道页，点击渠道右上角菜单中的「加入分组」，可把该渠道下的所有模型一次性加入到已有分组中。
 
 ---
 
-### 💰 Price Management
+### 💰 价格管理
 
-Manage model pricing information in the system.
+管理系统中的模型价格信息。
 
-**Data Sources:**
+**数据来源：**
 
-- The system periodically syncs model pricing data from [models.dev](https://github.com/sst/models.dev)
-- When creating a channel, if the channel contains models not in models.dev, the system automatically creates pricing information for those models on this page, so this page displays models that haven't had their prices fetched from upstream, allowing users to set prices manually
-- Manual creation of models that exist in models.dev is also supported for custom pricing
+- 系统会定期从 [models.dev](https://github.com/sst/models.dev) 同步更新模型价格数据
+- 当创建渠道时，若渠道包含的模型不在 models.dev 中，系统会自动在此页面创建该模型的价格信息，所以此页面显示的是没有从上游获取到价格的模型，用户可以手动设置价格
+- 也支持手动创建 models.dev 中已存在的模型，用于自定义价格
 
-**Price Priority:**
+**价格优先级：**
 
-| Priority | Source | Description |
-|:--------:|--------|-------------|
-| 🥇 High | This Page | Prices set by user in price management page |
-| 🥈 Low | models.dev | Auto-synced default prices |
+| 优先级 | 来源 | 说明 |
+|:------:|------|------|
+| 🥇 高 | 本页面 | 用户在价格管理页面设置的价格 |
+| 🥈 低 | models.dev | 自动同步的默认价格 |
 
-> 💡 **Tip**: To override a model's default price, simply set a custom price for it in the price management page.
-
----
-
-### ⚙️ Settings
-
-Global system configuration.
-
-**Statistics Save Interval (minutes):**
-
-Since the program handles numerous statistics, writing to the database on every request would impact read/write performance. The program uses this strategy:
-
-- Statistics are first stored in **memory**
-- Periodically **batch-written** to the database at the configured interval
-
-> ⚠️ **Important**: When exiting the program, use proper shutdown methods (like `Ctrl+C` or sending `SIGTERM` signal) to ensure in-memory statistics are correctly written to the database. **Do NOT use `kill -9` or other forced termination methods**, as this may result in statistics data loss.
+> 💡 **提示**：如需覆盖某个模型的默认价格，只需在价格管理页面为其设置自定义价格即可。
 
 ---
 
-## Client Integration
+### ⚙️ 设置
 
-Use `http://127.0.0.1:8080/v1` as the base URL for compatible clients. Generate a separate test key in the local panel and read it from your environment or credential store. Do not put real API keys, proxy credentials, or production endpoints in client examples, issues, or build logs.
+系统全局配置项。
 
-## 🤝 Acknowledgments
+**统计保存周期（分钟）：**
 
-- 🙏 [looplj/axonhub](https://github.com/looplj/axonhub) - The LLM API adaptation module in this project is directly derived from this repository
-- 📊 [sst/models.dev](https://github.com/sst/models.dev) - AI model database providing model pricing data
-- 🇨🇳 [AtomGit](https://atomgit.com/bestruirui/octopus) - China-based code hosting
+由于程序涉及大量统计项目，若每次请求都直接写入数据库会影响读写性能。因此程序采用以下策略：
+
+- 统计数据先保存在 **内存** 中
+- 按设定的周期 **定期批量写入** 数据库
+
+> ⚠️ **重要提示**：退出程序时，请使用正常的关闭方式（如 `Ctrl+C` 或发送 `SIGTERM` 信号），以确保内存中的统计数据能正确写入数据库。**请勿使用 `kill -9` 等强制终止方式**，否则可能导致统计数据丢失。
+
+## 客户端接入
+
+兼容客户端可使用 `http://127.0.0.1:8080/v1` 作为 Base URL。请在本地面板创建单独的测试 Key，从环境变量或凭据管理器读取。不要把真实 API Key、代理凭据或生产地址写进客户端示例、反馈或构建日志。
+
+## 🤝 致谢
+
+- 🙏 [looplj/axonhub](https://github.com/looplj/axonhub) - 本项目的 LLM API 适配模块直接源自该仓库的实现
+- 📊 [sst/models.dev](https://github.com/sst/models.dev) - AI 模型数据库，提供模型价格数据
+- 🇨🇳 [AtomGit](https://atomgit.com/bestruirui/octopus) - 上游项目国内代码托管
 - 💬 [Linux.do](https://linux.do/)
-
-### 🕵️ Model Monitor / Scheduled Probe
-
-A fork-only feature for periodic health checks: probes each channel/credential in the background on a rotating schedule and surfaces the current latency/status on the **Model Monitor** page.
-
-- **Multi-target with rename** — a single probe task can monitor many channels/models, with a custom group name
-- **Evenly distributed intervals** — the interval is split across credentials to avoid thundering probes on the same group
-- **Drag-to-reorder rows** — reorder probe targets by dragging
-- **Never-stale results** — live-updating badge & latency, with a 5-minute validity window (expired results fade out)
