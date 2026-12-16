@@ -1,0 +1,26 @@
+{
+  "note": "Synthetic parser fixture only; not a network capture or a usable account profile.",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/unit-test/responses",
+      "headers": [
+        ["host", "example.invalid"],
+        ["user-agent", "octopus-unit-test"],
+        ["originator", "unit-test"],
+        ["accept", "application/json"],
+        ["content-type", "application/json"],
+        ["content-length", "0"],
+        ["authorization", ""],
+        ["session-id", ""],
+        ["thread-id", ""],
+        ["x-client-request-id", ""],
+        ["x-codex-window-id", ""],
+        ["x-codex-beta-features", "test"],
+        ["x-openai-internal-codex-responses-lite", "test"],
+        ["x-codex-turn-metadata", "{\"installation_id\":\"\",\"session_id\":\"\",\"thread_id\":\"\",\"agent_name\":\"fixture\",\"turn_id\":\"\",\"window_id\":\"\",\"window_number\":0,\"context_window_id\":\"\",\"request_kind\":\"test\",\"root_turn_id\":\"\",\"thread_source\":\"test\",\"turn_trigger\":\"test\",\"sandbox\":\"test\",\"sandbox_mode\":\"test\",\"auto_review_enabled\":false,\"node_repl_auto_review_required\":false,\"node_repl_disabled\":true,\"turn_started_at_unix_ms\":0,\"analytics_enabled\":false,\"model\":\"test\",\"reasoning_effort\":\"low\"}"]
+      ],
+      "body_text": "{\"model\":\"test\",\"input\":[],\"tool_choice\":\"auto\",\"parallel_tool_calls\":false,\"reasoning\":{\"effort\":\"low\"},\"store\":false,\"stream\":true,\"include\":[],\"prompt_cache_key\":\"\",\"text\":{\"format\":{\"type\":\"text\"}},\"client_metadata\":{\"root_turn_id\":\"\",\"session_id\":\"\",\"thread_id\":\"\",\"turn_id\":\"\",\"x-codex-installation-id\":\"\",\"x-codex-turn-metadata\":\"\",\"x-codex-window-id\":\"\"}}"
+    }
+  ]
+}

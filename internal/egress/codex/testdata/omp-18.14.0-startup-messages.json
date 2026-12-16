@@ -1,0 +1,74 @@
+{
+  "requests": [
+    {
+      "name": "short_description",
+      "body": {
+        "model": "test",
+        "messages": [{"role": "user", "content": [{"type": "text", "text": "Summarize the garden guide."}]}],
+        "max_tokens": 128,
+        "thinking": {"type": "disabled"},
+        "stream": true,
+        "temperature": 0
+      }
+    },
+    {
+      "name": "unicode_description",
+      "body": {
+        "model": "test",
+        "messages": [{"role": "user", "content": [{"type": "text", "text": "用一句话概括这份植物图鉴。"}]}],
+        "max_tokens": 96,
+        "thinking": {"type": "disabled"},
+        "stream": true,
+        "temperature": 0.2
+      }
+    },
+    {
+      "name": "multiline_description",
+      "body": {
+        "model": "test",
+        "messages": [{"role": "user", "content": [{"type": "text", "text": "Shorten these labels:\nWatering schedule\nPlanting calendar"}]}],
+        "max_tokens": 100,
+        "thinking": {"type": "disabled"},
+        "stream": true,
+        "temperature": 0.1
+      }
+    },
+    {
+      "name": "quoted_description",
+      "body": {
+        "model": "test",
+        "messages": [{"role": "user", "content": [{"type": "text", "text": "Summarize the entry named \"Spring flowers\"."}]}],
+        "max_tokens": 128,
+        "thinking": {"type": "disabled"},
+        "stream": true,
+        "temperature": 0
+      }
+    },
+    {
+      "name": "main_turn_with_tools",
+      "body": {
+        "model": "test",
+        "messages": [{"role": "user", "content": [{"type": "text", "text": "Which herbs can grow in shade?"}]}],
+        "system": [{"type": "text", "text": "Use the garden catalog."}, {"type": "text", "text": "Write a short answer."}],
+        "tools": [
+          {"name": "find_herb", "description": "Find an herb", "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}},
+          {"name": "find_tree", "description": "Find a tree", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "find_grass", "description": "Find a grass", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "find_fern", "description": "Find a fern", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "find_flower", "description": "Find a flower", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "list_seasons", "description": "List seasons", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "list_soils", "description": "List soil types", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "list_colors", "description": "List flower colors", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "list_beds", "description": "List garden beds", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "list_zones", "description": "List climate zones", "input_schema": {"type": "object", "properties": {}}},
+          {"name": "check_light", "description": "Check shade", "input_schema": {"type": "object", "properties": {"hours": {"type": "number"}}}}
+        ],
+        "metadata": {"user_id": "garden-test"},
+        "max_tokens": 4096,
+        "thinking": {"type": "enabled", "budget_tokens": 1024, "display": "summarized"},
+        "context_management": {"edits": [{"type": "clear_thinking_20251015", "keep": "all"}]},
+        "stream": true
+      }
+    }
+  ]
+}

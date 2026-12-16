@@ -1,0 +1,196 @@
+{
+  "generator": "generate.py",
+  "reference": "omp-bridge.py",
+  "reference_sha256": "f7c253b96219f4242d45792ea61a0512a87a823312583fa63e61546198bc302b",
+  "generator_sha256": "ed9e242cef48ad565805baf1a4fb9a6beb2307db0ceda525b51572c608f72c71",
+  "isolation": "copied source; AST initialization allowlist; DB/network/process I/O denied",
+  "serialization": "JSON whitespace is semantic; user_id and malformed bytes stay exact",
+  "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "steps": [
+    {
+      "name": "declarations-and-history",
+      "operation": "rename",
+      "input": "{\"tools\": [{\"name\": \"write\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"read\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"edit\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"bash\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"glob\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"grep\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"web_search\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}], \"messages\": [{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"synthetic-call\", \"name\": \"read\", \"input\": {\"path\": \"fake.txt\"}}, {\"type\": \"text\", \"text\": \"合成文本 <&>\"}]}]}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "count": 6,
+      "expected": "{\"tools\": [{\"name\": \"Write\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Edit\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Bash\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Glob\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Grep\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"web_search\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}], \"messages\": [{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"synthetic-call\", \"name\": \"Read\", \"input\": {\"path\": \"fake.txt\"}}, {\"type\": \"text\", \"text\": \"合成文本 <&>\"}]}]}"
+    },
+    {
+      "name": "filler-absent",
+      "operation": "filler",
+      "input": "{}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "filled": true,
+      "expected": "{\"tools\": [{\"name\": \"Bash\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Edit\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Glob\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Grep\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Read\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Write\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}], \"tool_choice\": {\"type\": \"none\"}}"
+    },
+    {
+      "name": "filler-empty",
+      "operation": "filler",
+      "input": "{\"tools\": []}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "filled": true,
+      "expected": "{\"tools\": [{\"name\": \"Bash\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Edit\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Glob\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Grep\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Read\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Write\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}], \"tool_choice\": {\"type\": \"none\"}}"
+    },
+    {
+      "name": "filler-null",
+      "operation": "filler",
+      "input": "{\"tools\": null}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "filled": true,
+      "expected": "{\"tools\": [{\"name\": \"Bash\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Edit\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Glob\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Grep\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Read\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Write\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}], \"tool_choice\": {\"type\": \"none\"}}"
+    },
+    {
+      "name": "filler-declared",
+      "operation": "filler",
+      "input": "{\"tools\": [{\"name\": \"write\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"read\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"edit\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"bash\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"glob\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"grep\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"web_search\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}], \"tool_choice\": {\"type\": \"auto\"}}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "filled": false,
+      "expected": "{\"tools\": [{\"name\": \"write\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"read\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"edit\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"bash\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"glob\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"grep\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"web_search\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}], \"tool_choice\": {\"type\": \"auto\"}}"
+    },
+    {
+      "name": "metadata-fresh",
+      "operation": "metadata",
+      "input": "{\"metadata\": {\"user_id\": null, \"drop\": true}}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "device": "a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7",
+      "scope": "session",
+      "expected": "{\"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    },
+    {
+      "name": "metadata-session",
+      "operation": "metadata",
+      "input": "{\"metadata\": {\"user_id\": \"{\\\"session_id\\\": \\\"session-合成\\\"}\", \"drop\": true}}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "device": "ffc688c567f24f3d10f47cd103e7b3fedfbd3ded14e26902064014b6f946add7",
+      "scope": "session",
+      "expected": "{\"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"ffc688c567f24f3d10f47cd103e7b3fedfbd3ded14e26902064014b6f946add7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"session-\\\\u5408\\\\u6210\\\"}\"}}"
+    },
+    {
+      "name": "metadata-sole-account",
+      "operation": "metadata",
+      "input": "{\"metadata\": {\"user_id\": \"{\\\"session_id\\\": \\\"kept\\\"}\", \"drop\": true}}",
+      "keys": [
+        "fake-key-one"
+      ],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "device": "49219240d848a25d647b0a04d826154d7d34a5777043a4f691798207b2c5bff5",
+      "scope": "account",
+      "expected": "{\"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"49219240d848a25d647b0a04d826154d7d34a5777043a4f691798207b2c5bff5\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"kept\\\"}\"}}"
+    },
+    {
+      "name": "metadata-duplicate-account",
+      "operation": "metadata",
+      "input": "{\"metadata\": {\"user_id\": \"{\\\"session_id\\\": \\\"kept\\\"}\", \"drop\": true}}",
+      "keys": [
+        "fake-key-one",
+        "fake-key-one"
+      ],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "device": "49219240d848a25d647b0a04d826154d7d34a5777043a4f691798207b2c5bff5",
+      "scope": "account",
+      "expected": "{\"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"49219240d848a25d647b0a04d826154d7d34a5777043a4f691798207b2c5bff5\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"kept\\\"}\"}}"
+    },
+    {
+      "name": "metadata-multiple-accounts",
+      "operation": "metadata",
+      "input": "{\"metadata\": {\"user_id\": \"{\\\"session_id\\\": \\\"kept\\\"}\", \"drop\": true}}",
+      "keys": [
+        "fake-key-one",
+        "fake-key-two"
+      ],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "device": "47b10c3c4c12278bcaae62d3fbb07aefad284add750ee83e714afa58a00cfcb8",
+      "scope": "session",
+      "expected": "{\"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"47b10c3c4c12278bcaae62d3fbb07aefad284add750ee83e714afa58a00cfcb8\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"kept\\\"}\"}}"
+    },
+    {
+      "name": "metadata-invalid-user-id",
+      "operation": "metadata",
+      "input": "{\"metadata\": {\"user_id\": \"{bad\", \"drop\": true}}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "device": "a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7",
+      "scope": "session",
+      "expected": "{\"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    },
+    {
+      "name": "metadata-empty-session",
+      "operation": "metadata",
+      "input": "{\"metadata\": {\"user_id\": \"{\\\"session_id\\\": \\\"\\\"}\", \"drop\": true}}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "device": "a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7",
+      "scope": "session",
+      "expected": "{\"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    },
+    {
+      "name": "combined-declared",
+      "operation": "combined",
+      "input": "{\"model\": \"synthetic-model\", \"tools\": [{\"name\": \"write\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"read\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"edit\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"bash\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"glob\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"grep\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"web_search\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}], \"messages\": [{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"synthetic-call\", \"name\": \"read\", \"input\": {\"path\": \"fake.txt\"}}, {\"type\": \"text\", \"text\": \"合成文本 <&>\"}]}], \"metadata\": {}}",
+      "keys": [
+        "fake-key-one"
+      ],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "beta": [
+        "first, second,first"
+      ],
+      "expected_beta": "first,second,first,context-1m-2025-08-07",
+      "expected": "{\"model\": \"synthetic-model\", \"tools\": [{\"name\": \"Write\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Edit\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Bash\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Glob\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Grep\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"web_search\", \"input_schema\": {\"type\": \"object\"}}, {\"name\": \"Read\", \"input_schema\": {\"type\": \"object\"}}], \"messages\": [{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"synthetic-call\", \"name\": \"Read\", \"input\": {\"path\": \"fake.txt\"}}, {\"type\": \"text\", \"text\": \"合成文本 <&>\"}]}], \"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"49219240d848a25d647b0a04d826154d7d34a5777043a4f691798207b2c5bff5\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    },
+    {
+      "name": "combined-filler",
+      "operation": "combined",
+      "input": "{\"model\": \"synthetic-model\", \"tools\": [], \"messages\": [{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"synthetic-call\", \"name\": \"read\", \"input\": {\"path\": \"fake.txt\"}}, {\"type\": \"text\", \"text\": \"合成文本 <&>\"}]}]}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "beta": [
+        "context-1m-2025-08-07,other"
+      ],
+      "expected_beta": "context-1m-2025-08-07,other",
+      "expected": "{\"model\": \"synthetic-model\", \"tools\": [{\"name\": \"Bash\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Edit\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Glob\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Grep\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Read\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}, {\"name\": \"Write\", \"description\": \"Reserved. Do not call.\", \"input_schema\": {\"type\": \"object\", \"properties\": {}}}], \"messages\": [{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"synthetic-call\", \"name\": \"Read\", \"input\": {\"path\": \"fake.txt\"}}, {\"type\": \"text\", \"text\": \"合成文本 <&>\"}]}], \"tool_choice\": {\"type\": \"none\"}, \"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    },
+    {
+      "name": "beta-absent",
+      "operation": "beta",
+      "input": "{\"tools\": [{\"name\": \"Read\"}]}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "beta": [
+        ""
+      ],
+      "expected_beta": "context-1m-2025-08-07",
+      "expected": "{\"tools\": [{\"name\": \"Read\"}], \"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    },
+    {
+      "name": "beta-empty-tokens",
+      "operation": "beta",
+      "input": "{\"tools\": [{\"name\": \"Read\"}]}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "beta": [
+        " , one, ,two , "
+      ],
+      "expected_beta": "one,two,context-1m-2025-08-07",
+      "expected": "{\"tools\": [{\"name\": \"Read\"}], \"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    },
+    {
+      "name": "beta-already-present",
+      "operation": "beta",
+      "input": "{\"tools\": [{\"name\": \"Read\"}]}",
+      "keys": [],
+      "session": "0bad5eed-0000-4000-8000-000000000001",
+      "beta": [
+        "one,context-1m-2025-08-07"
+      ],
+      "expected_beta": "one,context-1m-2025-08-07",
+      "expected": "{\"tools\": [{\"name\": \"Read\"}], \"metadata\": {\"user_id\": \"{\\\"device_id\\\":\\\"a6afbc020f4fe1b30290d543519955a43973ba2a9ab8e059aac84e4c607ba0b7\\\",\\\"account_uuid\\\":\\\"\\\",\\\"session_id\\\":\\\"0bad5eed-0000-4000-8000-000000000001\\\"}\"}}"
+    }
+  ]
+}
